@@ -84,13 +84,13 @@
       .job-main { min-width: 0; }
       .job-company-row { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
       .company-avatar { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: var(--green); background: var(--soft-green); font-size: 12px; font-weight: 850; }
-      .company-name { overflow: hidden; color: var(--muted); font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+      .company-name { flex: 1; min-width: 0; overflow: hidden; color: var(--muted); font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
       .job-title { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -.035em; }
       .job-meta { display: flex; flex-wrap: wrap; gap: 8px 13px; margin-top: 12px; color: var(--muted); font-size: 12px; }
       .meta-item { display: inline-flex; align-items: center; gap: 6px; }
       .meta-item svg { flex: 0 0 auto; color: #819087; }
-      .job-side { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 13px; border-top: 1px solid #eef1ed; }
-      .fresh-tag { display: inline-flex; align-items: center; gap: 6px; color: #52725e; font-size: 11px; font-weight: 700; }
+      .job-side { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 13px; border-top: 1px solid #eef1ed; }
+      .fresh-tag { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 99px; color: #52725e; background: var(--soft-green); font-size: 10px; font-weight: 750; white-space: nowrap; }
       .fresh-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7caa76; }
       .apply-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 39px; padding: 0 13px; border-radius: 10px; color: #fff; background: var(--green); font-size: 12px; font-weight: 750; text-decoration: none; transition: background .15s ease; }
       .apply-link:hover { background: var(--green-dark); }
@@ -111,8 +111,22 @@
         .filter-panel { padding: 16px; }
         .filters { grid-template-columns: minmax(205px, .7fr) minmax(320px, 1.3fr); gap: 14px; }
         .job-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 19px 21px; }
-        .job-side { min-width: 205px; flex-direction: column; align-items: flex-end; justify-content: center; gap: 11px; padding: 0 0 0 20px; border: 0; border-left: 1px solid #eef1ed; }
+        .job-side { min-width: 150px; flex-direction: column; align-items: stretch; justify-content: center; gap: 11px; padding: 0 0 0 20px; border: 0; border-left: 1px solid #eef1ed; }
         .apply-link { min-width: 120px; }
+      }
+
+      @media (max-width: 699px) {
+        .job-card { gap: 0; padding: 17px; border-radius: 19px; border-color: #e0e8df; box-shadow: 0 8px 22px rgba(25, 52, 38, .055); }
+        .job-company-row { gap: 8px; margin-bottom: 12px; }
+        .company-avatar { flex-basis: 34px; width: 34px; height: 34px; border-radius: 11px; font-size: 13px; }
+        .company-name { font-size: 12.5px; }
+        .job-title { font-size: 18px; line-height: 1.3; }
+        .job-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 14px; }
+        .meta-item { min-width: 0; padding: 8px 9px; gap: 6px; border: 1px solid #edf1ed; border-radius: 9px; background: #f8faf7; font-size: 11px; line-height: 1.2; }
+        .meta-item:last-child { grid-column: 1 / -1; }
+        .meta-item svg { width: 14px; height: 14px; }
+        .job-side { margin-top: 14px; padding-top: 13px; border-top-color: #edf1ed; }
+        .apply-link { width: 100%; min-height: 45px; border-radius: 11px; font-size: 13px; }
       }
 
       @media (max-width: 430px) {
@@ -122,7 +136,7 @@
         .hero-copy p { max-width: 270px; font-size: 14px; }
         .hero-spark { right: 18px; bottom: 21px; width: 48px; height: 48px; border-radius: 15px; font-size: 25px; }
         .filter-panel { padding: 13px; border-radius: 16px; }
-        .job-card { padding: 15px; }
+        .job-card { padding: 16px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -269,7 +283,7 @@
             const url = escapeHtml(job.url || "#");
             return `<article class="job-card">
               <div class="job-main">
-                <div class="job-company-row"><span class="company-avatar" aria-hidden="true">${initial}</span><span class="company-name">${company}</span></div>
+                <div class="job-company-row"><span class="company-avatar" aria-hidden="true">${initial}</span><span class="company-name">${company}</span><span class="fresh-tag">Fresher friendly</span></div>
                 <h3 class="job-title">${title}</h3>
                 <div class="job-meta">
                   <span class="meta-item">${icon("pin")}${location}</span>
@@ -277,7 +291,7 @@
                   <span class="meta-item">${icon("calendar")}Posted ${formatDate(job.posted_on)}</span>
                 </div>
               </div>
-              <div class="job-side"><span class="fresh-tag">Fresher friendly</span><a class="apply-link" href="${url}" target="_blank" rel="noopener noreferrer">View role ${icon("arrow")}</a></div>
+              <div class="job-side"><a class="apply-link" href="${url}" target="_blank" rel="noopener noreferrer">View role ${icon("arrow")}</a></div>
             </article>`;
           }).join("");
         };
