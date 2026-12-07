@@ -1,6 +1,7 @@
 # Notes
-- Broken: experience ranges used the upper value, city aliases were case-sensitive, and duplicate keys were case-sensitive.
-- Changed: fresher detection now uses the lowest experience value; city normalization and duplicate keys ignore case.
-- Added: `search` filters the normalized feed and sorts by newest `posted_on` date.
-- Added: `python3 -m jobfeed.server` serves JSON at `/jobs` with `city` and `q` filters.
-- Threw away: a third-party framework option; the standard library is enough for this small API.
+- **Broke:** experience ranges kept the upper value; city aliases and duplicate matching were case-sensitive.
+- **Fixed:** use the lowest experience value, normalize city aliases, and dedupe without case sensitivity.
+- **Backend:** added `search(...)` and a dependency-free `GET /jobs` JSON endpoint, sorted newest first.
+- **Frontend:** added a mobile-first fresher feed with city and text filters plus clearer, thumb-friendly job cards.
+- **Kept:** all 325 fictional listings; no source posts were removed.
+- **Skipped:** framework scaffolding and frontend dependencies; static HTML/CSS/JS and Python's standard library were enough.
